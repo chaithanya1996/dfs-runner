@@ -1,0 +1,1497 @@
+{
+  "tenantId" : "test_tenant",
+  "fawInternalJobId" : "2611282254",
+  "essId" : "317072",
+  "jobType" : "full",
+  "jobAction" : "OnboardAdHoc",
+  "runParallelJobs" : "true",
+  "maxJobRetryAttempts" : "3",
+  "modelObjectFile" : "oci://adapa_ops@fawdev/test_tenant/2611282254/config/model/objectmodel_priority0.json",
+  "fawOpsBucket" : "oci://adapa_ops@fawdev/",
+  "fawExtractsBucket" : "oci://adapa_extract@fawdev/",
+  "targetColumnsTypes" : {
+    "FLOAT" : "double",
+    "MONEY" : "double",
+    "DECIMAL" : "double",
+    "CHAR" : "string",
+    "WVARCHAR" : "string",
+    "DOUBLE PRECISION" : "double",
+    "BIGDECIMAL" : "decimal",
+    "LARGEINT" : "biginteger",
+    "UNSIGNED INTEGER" : "long",
+    "UNSIGNED TINYINT" : "long",
+    "TIMESTAMP" : "timestamp",
+    "DOUBLE" : "double",
+    "TINYINT" : "long",
+    "INTEGER" : "long",
+    "INTERVAL" : "long",
+    "NUMERIC" : "long",
+    "NUMBER" : "long",
+    "CLOB" : "string",
+    "TIME" : "date",
+    "BIGINT" : "long",
+    "BIT" : "long",
+    "OBJECT" : "string",
+    "VARCHAR2" : "string",
+    "DATE" : "date",
+    "DATETIME" : "timestamp",
+    "BOOL" : "long",
+    "SMALLINT" : "long",
+    "UNSIGNED SMALLINT" : "long",
+    "REAL" : "double",
+    "VARCHAR" : "string"
+  },
+  "inputDataSets" : [
+    {
+    "name" : "AP_BATCHES_ALL",
+    "data" : "DATA_260506104804-317072-ap_batches_all-*",
+    "stats" : {
+      "rowCount" : "1961"
+    }
+  }, {
+    "name" : "AP_CHECKS_ALL",
+    "data" : "DATA_260506104804-317072-ap_checks_all-*",
+    "stats" : {
+      "rowCount" : "305"
+    }
+  }, {
+    "name" : "AP_HOLDS_ALL",
+    "data" : "DATA_260506104804-317072-ap_holds_all-*",
+    "stats" : {
+      "rowCount" : "120"
+    }
+  }, {
+    "name" : "AP_INVOICES_ALL",
+    "data" : "DATA_260506104804-317072-ap_invoices_all-*",
+    "stats" : {
+      "rowCount" : "1458"
+    }
+  }, {
+    "name" : "AP_INVOICE_DISTRIBUTIONS_ALL",
+    "data" : "DATA_260506104804-317072-ap_invoice_distributions_all-*",
+    "stats" : {
+      "rowCount" : "6137"
+    }
+  }, {
+    "name" : "AP_INVOICE_LINES_ALL",
+    "data" : "DATA_260506104804-317072-ap_invoice_lines_all-*",
+    "stats" : {
+      "rowCount" : "3568"
+    }
+  }, {
+    "name" : "AP_INVOICE_PAYMENTS_ALL",
+    "data" : "DATA_260506104804-317072-ap_invoice_payments_all-*",
+    "stats" : {
+      "rowCount" : "520"
+    }
+  }, {
+    "name" : "AP_INV_APRVL_HIST_ALL",
+    "data" : "DATA_260506104804-317072-ap_inv_aprvl_hist_all-*",
+    "stats" : {
+      "rowCount" : "10428"
+    }
+  }, {
+    "name" : "AP_PAYMENT_HISTORY_ALL",
+    "data" : "DATA_260506104804-317072-ap_payment_history_all-*",
+    "stats" : {
+      "rowCount" : "436"
+    }
+  }, {
+    "name" : "AP_PAYMENT_HIST_DISTS",
+    "data" : "DATA_260506104804-317072-ap_payment_hist_dists-*",
+    "stats" : {
+      "rowCount" : "3117"
+    }
+  }, {
+    "name" : "AP_PAYMENT_SCHEDULES_ALL",
+    "data" : "DATA_260506104804-317072-ap_payment_schedules_all-*",
+    "stats" : {
+      "rowCount" : "1729"
+    }
+  }, {
+    "name" : "AP_PREPAY_APP_DISTS",
+    "data" : "DATA_260506104804-317072-ap_prepay_app_dists-*",
+    "stats" : {
+      "rowCount" : "436"
+    }
+  }, {
+    "name" : "AR_COLLECTORS",
+    "data" : "DATA_260506104804-317072-ar_collectors-*",
+    "stats" : {
+      "rowCount" : "16"
+    }
+  }, {
+    "name" : "CE_BANK_ACCOUNTS",
+    "data" : "DATA_260506104804-317072-ce_bank_accounts-*",
+    "stats" : {
+      "rowCount" : "1046"
+    }
+  }, {
+    "name" : "CE_BANK_ACCT_USES_ALL",
+    "data" : "DATA_260506104804-317072-ce_bank_acct_uses_all-*",
+    "stats" : {
+      "rowCount" : "7516"
+    }
+  }, {
+    "name" : "CE_PAYMENT_DOCUMENTS",
+    "data" : "DATA_260506104804-317072-ce_payment_documents-*",
+    "stats" : {
+      "rowCount" : "399"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_ClassCategory",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_classcategory-*",
+    "stats" : {
+      "rowCount" : "16622"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_CustomerAccount",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_customeraccount-*",
+    "stats" : {
+      "rowCount" : "516333"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_Location",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_location-*",
+    "stats" : {
+      "rowCount" : "685451"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_PartyContactEmail",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_partycontactemail-*",
+    "stats" : {
+      "rowCount" : "60478"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_PartyContactPhone",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_partycontactphone-*",
+    "stats" : {
+      "rowCount" : "656713"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_PartiesAnalyticsAM_PartyUsageFlag",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_partiesanalyticsam_partyusageflag-*",
+    "stats" : {
+      "rowCount" : "3293322"
+    }
+  }, {
+    "name" : "CrmAnalyticsAM_ProfileServiceAM_ProfileSiteLevelOptionValue",
+    "data" : "DATA_260506104804-317072-crmanalyticsam_profileserviceam_profilesiteleveloptionvalue-*",
+    "stats" : {
+      "rowCount" : "3908"
+    }
+  }, {
+    "name" : "EGP_DEFAULT_CATEGORY_SETS",
+    "data" : "DATA_260506104804-317072-egp_default_category_sets-*",
+    "stats" : {
+      "rowCount" : "22"
+    }
+  }, {
+    "name" : "EGP_FLATTENED_VALID_CATS_MV",
+    "data" : "DATA_260506104804-317072-egp_flattened_valid_cats_mv-*",
+    "stats" : {
+      "rowCount" : "17131"
+    }
+  }, {
+    "name" : "EGP_ITEM_CLASSES_TL",
+    "data" : "DATA_260506104804-317072-egp_item_classes_tl-*",
+    "stats" : {
+      "rowCount" : "1244"
+    }
+  }, {
+    "name" : "EGP_ITEM_ORG_ASSOCIATIONS",
+    "data" : "DATA_260506104804-317072-egp_item_org_associations-*",
+    "stats" : {
+      "rowCount" : "636663"
+    }
+  }, {
+    "name" : "EGP_ITEM_STATUS_TL",
+    "data" : "DATA_260506104804-317072-egp_item_status_tl-*",
+    "stats" : {
+      "rowCount" : "108"
+    }
+  }, {
+    "name" : "EGP_PHASES_B",
+    "data" : "DATA_260506104804-317072-egp_phases_b-*",
+    "stats" : {
+      "rowCount" : "36"
+    }
+  }, {
+    "name" : "EGP_PHASES_TL",
+    "data" : "DATA_260506104804-317072-egp_phases_tl-*",
+    "stats" : {
+      "rowCount" : "72"
+    }
+  }, {
+    "name" : "FA_BOOKS",
+    "data" : "DATA_260506104804-317072-fa_books-*",
+    "stats" : {
+      "rowCount" : "11608"
+    }
+  }, {
+    "name" : "FA_BOOK_CONTROLS",
+    "data" : "DATA_260506104804-317072-fa_book_controls-*",
+    "stats" : {
+      "rowCount" : "197"
+    }
+  }, {
+    "name" : "FA_CATEGORIES_VL",
+    "data" : "DATA_260506104804-317072-fa_categories_vl-*",
+    "stats" : {
+      "rowCount" : "147"
+    }
+  }, {
+    "name" : "FA_MC_BOOKS",
+    "data" : "DATA_260506104804-317072-fa_mc_books-*",
+    "stats" : {
+      "rowCount" : "951"
+    }
+  }, {
+    "name" : "FLEX_BI_Account_VI",
+    "data" : "DATA_260506104804-317072-flex_bi_account_vi-*",
+    "stats" : {
+      "rowCount" : "151651"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREECODE_VS_FA_COST_CTR_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_treecode_vs_fa_cost_ctr_vi-*",
+    "stats" : {
+      "rowCount" : "57"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREECODE_VS_GL_ACCOUNT_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_treecode_vs_gl_account_vi-*",
+    "stats" : {
+      "rowCount" : "71"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREECODE_VS_GL_BALANCING_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_treecode_vs_gl_balancing_vi-*",
+    "stats" : {
+      "rowCount" : "68"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREE_VS_FA_COST_CTR_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_tree_vs_fa_cost_ctr_vi-*",
+    "stats" : {
+      "rowCount" : "2645"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREE_VS_GL_ACCOUNT_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_tree_vs_gl_account_vi-*",
+    "stats" : {
+      "rowCount" : "17772"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_TREE_VS_GL_BALANCING_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_tree_vs_gl_balancing_vi-*",
+    "stats" : {
+      "rowCount" : "1688"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_VS_FA_COST_CTR_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_vs_fa_cost_ctr_vi-*",
+    "stats" : {
+      "rowCount" : "1355"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_VS_GL_ACCOUNT_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_vs_gl_account_vi-*",
+    "stats" : {
+      "rowCount" : "9779"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AccountBIAM_FLEX_VS_GL_BALANCING_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_accountbiam_flex_vs_gl_balancing_vi-*",
+    "stats" : {
+      "rowCount" : "895"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_CurrenciesTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_currenciestlpvo-*",
+    "stats" : {
+      "rowCount" : "562"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_FndTreeAndVersionVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_fndtreeandversionvo-*",
+    "stats" : {
+      "rowCount" : "4725"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_KeyFlexSegmentLabelsTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_keyflexsegmentlabelstlpvo-*",
+    "stats" : {
+      "rowCount" : "134"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_KeyFlexSegmentLabelsVLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_keyflexsegmentlabelsvlpvo-*",
+    "stats" : {
+      "rowCount" : "67"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_KeyFlexStructureInstancesPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_keyflexstructureinstancespvo-*",
+    "stats" : {
+      "rowCount" : "414"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_KeyFlexStructureInstancesTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_keyflexstructureinstancestlpvo-*",
+    "stats" : {
+      "rowCount" : "828"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_LookupValuesTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_lookupvaluestlpvo-*",
+    "stats" : {
+      "rowCount" : "533461"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_TerritoriesTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_territoriestlpvo-*",
+    "stats" : {
+      "rowCount" : "520"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_ValueSetTypedValuesPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_valuesettypedvaluespvo-*",
+    "stats" : {
+      "rowCount" : "224922"
+    }
+  }, {
+    "name" : "FscmTopModelAM_AnalyticsServiceAM_ValueSetTypedValuesTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_analyticsserviceam_valuesettypedvaluestlpvo-*",
+    "stats" : {
+      "rowCount" : "449844"
+    }
+  }, {
+    "name" : "FscmTopModelAM_BudgetPKFFBIAM_FLEX_BI_BudgetPKFF_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_budgetpkffbiam_flex_bi_budgetpkff_vi-*",
+    "stats" : {
+      "rowCount" : "2692"
+    }
+  }, {
+    "name" : "FscmTopModelAM_CategoryBIAM_FLEX_BI_Category_VI",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_categorybiam_flex_bi_category_vi-*",
+    "stats" : {
+      "rowCount" : "147"
+    }
+  }, {
+    "name" : "FscmTopModelAM_EgpItemsPublicModelAM_InventoryItem",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_egpitemspublicmodelam_inventoryitem-*",
+    "stats" : {
+      "rowCount" : "633213"
+    }
+  }, {
+    "name" : "FscmTopModelAM_EgpItemsPublicModelAM_Item",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_egpitemspublicmodelam_item-*",
+    "stats" : {
+      "rowCount" : "633221"
+    }
+  }, {
+    "name" : "FscmTopModelAM_EgpItemsPublicModelAM_ItemCategory",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_egpitemspublicmodelam_itemcategory-*",
+    "stats" : {
+      "rowCount" : "2003012"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinApInvSetupAgingPeriodsPublicModelAM_AgingPeriodLinePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finapinvsetupagingperiodspublicmodelam_agingperiodlinepvo-*",
+    "stats" : {
+      "rowCount" : "72"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinApInvSetupInvHoldsAM_ApprovalCodePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finapinvsetupinvholdsam_approvalcodepvo-*",
+    "stats" : {
+      "rowCount" : "122"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinApInvSetupPmtTermsAM_PaymentTermHeaderTranslationPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finapinvsetuppmttermsam_paymenttermheadertranslationpvo-*",
+    "stats" : {
+      "rowCount" : "224"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinApInvSetupPmtTermsAM_PaymentTermLinePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finapinvsetuppmttermsam_paymenttermlinepvo-*",
+    "stats" : {
+      "rowCount" : "165"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinApInvTransactionsAM_InvoiceHeaderPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finapinvtransactionsam_invoiceheaderpvo-*",
+    "stats" : {
+      "rowCount" : "1458"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinArTopPublicModelAM_ReceiptMethodPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finartoppublicmodelam_receiptmethodpvo-*",
+    "stats" : {
+      "rowCount" : "296"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinCeBankRelationshipsAM_BankAccountPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_fincebankrelationshipsam_bankaccountpvo-*",
+    "stats" : {
+      "rowCount" : "1018"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinExtractAM_AnalyticsExtractServiceAM_FndTreeTLPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finextractam_analyticsextractserviceam_fndtreetlpvo-*",
+    "stats" : {
+      "rowCount" : "7294"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinExtractAM_AnalyticsExtractServiceAM_FndTreeVersionExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finextractam_analyticsextractserviceam_fndtreeversionextractpvo-*",
+    "stats" : {
+      "rowCount" : "4725"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinExtractAM_GlBiccExtractAM_JournalImportReferenceExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finextractam_glbiccextractam_journalimportreferenceextractpvo-*",
+    "stats" : {
+      "rowCount" : "685534"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinExtractAM_XccBiccExtractAM_BudgetAccountExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finextractam_xccbiccextractam_budgetaccountextractpvo-*",
+    "stats" : {
+      "rowCount" : "2692"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinExtractAM_XlaBiccExtractAM_JournalLineRuleTLExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finextractam_xlabiccextractam_journallineruletlextractpvo-*",
+    "stats" : {
+      "rowCount" : "4550"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinFunBusinessUnitsAM_BusinessUnitPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finfunbusinessunitsam_businessunitpvo-*",
+    "stats" : {
+      "rowCount" : "1267"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinFunBusinessUnitsAM_BusinessUnitUsagePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finfunbusinessunitsam_businessunitusagepvo-*",
+    "stats" : {
+      "rowCount" : "6972"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlCalAccAM_GLFiscalPeriodPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finglcalaccam_glfiscalperiodpvo-*",
+    "stats" : {
+      "rowCount" : "26803"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlCurrManageRateAM_DailyRatePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finglcurrmanagerateam_dailyratepvo-*",
+    "stats" : {
+      "rowCount" : "555219"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlJrnlSetupSrcAM_JournalSourceBPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_fingljrnlsetupsrcam_journalsourcebpvo-*",
+    "stats" : {
+      "rowCount" : "156"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlLedgerDefnAM_LedgerPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finglledgerdefnam_ledgerpvo-*",
+    "stats" : {
+      "rowCount" : "745"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlLedgerSetAM_LedgerSetPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finglledgersetam_ledgersetpvo-*",
+    "stats" : {
+      "rowCount" : "440"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinGlShrdFlexfieldAM_SegmentValueHierarchyPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finglshrdflexfieldam_segmentvaluehierarchypvo-*",
+    "stats" : {
+      "rowCount" : "190584"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinLeLegalEntitiesAM_LegalEntityPrimaryLedgerPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finlelegalentitiesam_legalentityprimaryledgerpvo-*",
+    "stats" : {
+      "rowCount" : "852"
+    }
+  }, {
+    "name" : "FscmTopModelAM_FinPmtFDPmtMethodAM_PaymentMethodTranslationPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_finpmtfdpmtmethodam_paymentmethodtranslationpvo-*",
+    "stats" : {
+      "rowCount" : "290"
+    }
+  }, {
+    "name" : "FscmTopModelAM_LocationAM_HRLocationsPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_locationam_hrlocationspvo-*",
+    "stats" : {
+      "rowCount" : "2718"
+    }
+  }, {
+    "name" : "FscmTopModelAM_OrganizationAM_DepartmentManagerPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_organizationam_departmentmanagerpvo-*",
+    "stats" : {
+      "rowCount" : "1741"
+    }
+  }, {
+    "name" : "FscmTopModelAM_OrganizationAM_OrganizationPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_organizationam_organizationpvo-*",
+    "stats" : {
+      "rowCount" : "18065"
+    }
+  }, {
+    "name" : "FscmTopModelAM_OrganizationAM_OrganizationUnitPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_organizationam_organizationunitpvo-*",
+    "stats" : {
+      "rowCount" : "13013"
+    }
+  }, {
+    "name" : "FscmTopModelAM_PersonAM_PersonNamePVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_personam_personnamepvo-*",
+    "stats" : {
+      "rowCount" : "158112"
+    }
+  }, {
+    "name" : "FscmTopModelAM_PrcExtractAM_PoBiccExtractAM_PurchasingLineTypeBExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_prcextractam_pobiccextractam_purchasinglinetypebextractpvo-*",
+    "stats" : {
+      "rowCount" : "45"
+    }
+  }, {
+    "name" : "FscmTopModelAM_PrcExtractAM_PoBiccExtractAM_PurchasingLineTypeTranslationExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_prcextractam_pobiccextractam_purchasinglinetypetranslationextractpvo-*",
+    "stats" : {
+      "rowCount" : "90"
+    }
+  }, {
+    "name" : "FscmTopModelAM_PrcExtractAM_PorBiccExtractAM_BrowsingCategoryHierarchyExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_prcextractam_porbiccextractam_browsingcategoryhierarchyextractpvo-*",
+    "stats" : {
+      "rowCount" : "59"
+    }
+  }, {
+    "name" : "FscmTopModelAM_PrcExtractAM_PorBiccExtractAM_BrowsingCategoryTranslationExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_prcextractam_porbiccextractam_browsingcategorytranslationextractpvo-*",
+    "stats" : {
+      "rowCount" : "212"
+    }
+  }, {
+    "name" : "FscmTopModelAM_ScmExtractAM_EgpBiccExtractAM_CatalogExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_scmextractam_egpbiccextractam_catalogextractpvo-*",
+    "stats" : {
+      "rowCount" : "733"
+    }
+  }, {
+    "name" : "FscmTopModelAM_ScmExtractAM_EgpBiccExtractAM_CatalogTranslationExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_scmextractam_egpbiccextractam_catalogtranslationextractpvo-*",
+    "stats" : {
+      "rowCount" : "1480"
+    }
+  }, {
+    "name" : "FscmTopModelAM_ScmExtractAM_EgpBiccExtractAM_CategoryExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_scmextractam_egpbiccextractam_categoryextractpvo-*",
+    "stats" : {
+      "rowCount" : "13038"
+    }
+  }, {
+    "name" : "FscmTopModelAM_ScmExtractAM_EgpBiccExtractAM_CategoryTranslationExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_scmextractam_egpbiccextractam_categorytranslationextractpvo-*",
+    "stats" : {
+      "rowCount" : "26076"
+    }
+  }, {
+    "name" : "FscmTopModelAM_ScmExtractAM_EgpBiccExtractAM_ItemExtractPVO",
+    "data" : "DATA_260506104804-317072-fscmtopmodelam_scmextractam_egpbiccextractam_itemextractpvo-*",
+    "stats" : {
+      "rowCount" : "636398"
+    }
+  }, {
+    "name" : "GL_CALENDARS",
+    "data" : "DATA_260506104804-317072-gl_calendars-*",
+    "stats" : {
+      "rowCount" : "624"
+    }
+  }, {
+    "name" : "GL_CODE_COMBINATIONS",
+    "data" : "DATA_260506104804-317072-gl_code_combinations-*",
+    "stats" : {
+      "rowCount" : "151651"
+    }
+  }, {
+    "name" : "GL_IMPORT_REFERENCES",
+    "data" : "DATA_260506104804-317072-gl_import_references-*",
+    "stats" : {
+      "rowCount" : "0"
+    }
+  }, {
+    "name" : "GL_JE_CATEGORIES_TL",
+    "data" : "DATA_260506104804-317072-gl_je_categories_tl-*",
+    "stats" : {
+      "rowCount" : "396"
+    }
+  }, {
+    "name" : "GL_JOURNAL_BATCHES",
+    "data" : "DATA_260506104804-317072-gl_journal_batches-*",
+    "stats" : {
+      "rowCount" : "3546"
+    }
+  }, {
+    "name" : "GL_LEDGERS",
+    "data" : "DATA_260506104804-317072-gl_ledgers-*",
+    "stats" : {
+      "rowCount" : "797"
+    }
+  }, {
+    "name" : "GL_LEDGER_CONFIG_DETAILS",
+    "data" : "DATA_260506104804-317072-gl_ledger_config_details-*",
+    "stats" : {
+      "rowCount" : "5784"
+    }
+  }, {
+    "name" : "GL_LEDGER_RELATIONSHIPS",
+    "data" : "DATA_260506104804-317072-gl_ledger_relationships-*",
+    "stats" : {
+      "rowCount" : "1184"
+    }
+  }, {
+    "name" : "GL_PERIOD_TYPES",
+    "data" : "DATA_260506104804-317072-gl_period_types-*",
+    "stats" : {
+      "rowCount" : "612"
+    }
+  }, {
+    "name" : "GL_SEG_VAL_HIER_RF",
+    "data" : "DATA_260506104804-317072-gl_seg_val_hier_rf-*",
+    "stats" : {
+      "rowCount" : "1101782"
+    }
+  }, {
+    "name" : "GL_SYSTEM_USAGES",
+    "data" : "DATA_260506104804-317072-gl_system_usages-*",
+    "stats" : {
+      "rowCount" : "1"
+    }
+  }, {
+    "name" : "GMS_AWARD_BUDGET_PERIODS",
+    "data" : "DATA_260506104804-317072-gms_award_budget_periods-*",
+    "stats" : {
+      "rowCount" : "1725"
+    }
+  }, {
+    "name" : "GMS_AWARD_FUND_ALLOCATIONS",
+    "data" : "DATA_260506104804-317072-gms_award_fund_allocations-*",
+    "stats" : {
+      "rowCount" : "1364"
+    }
+  }, {
+    "name" : "GMS_AWARD_HEADERS_B",
+    "data" : "DATA_260506104804-317072-gms_award_headers_b-*",
+    "stats" : {
+      "rowCount" : "402"
+    }
+  }, {
+    "name" : "GMS_AWARD_HEADERS_TL",
+    "data" : "DATA_260506104804-317072-gms_award_headers_tl-*",
+    "stats" : {
+      "rowCount" : "804"
+    }
+  }, {
+    "name" : "GMS_AWARD_PERSONNEL",
+    "data" : "DATA_260506104804-317072-gms_award_personnel-*",
+    "stats" : {
+      "rowCount" : "824"
+    }
+  }, {
+    "name" : "GMS_AWARD_PROJECTS",
+    "data" : "DATA_260506104804-317072-gms_award_projects-*",
+    "stats" : {
+      "rowCount" : "422"
+    }
+  }, {
+    "name" : "GMS_FUNDING_SOURCES_B",
+    "data" : "DATA_260506104804-317072-gms_funding_sources_b-*",
+    "stats" : {
+      "rowCount" : "28"
+    }
+  }, {
+    "name" : "GMS_FUNDING_SOURCES_TL",
+    "data" : "DATA_260506104804-317072-gms_funding_sources_tl-*",
+    "stats" : {
+      "rowCount" : "56"
+    }
+  }, {
+    "name" : "GMS_INSTITUTIONS_B",
+    "data" : "DATA_260506104804-317072-gms_institutions_b-*",
+    "stats" : {
+      "rowCount" : "3"
+    }
+  }, {
+    "name" : "GMS_INSTITUTIONS_TL",
+    "data" : "DATA_260506104804-317072-gms_institutions_tl-*",
+    "stats" : {
+      "rowCount" : "6"
+    }
+  }, {
+    "name" : "GMS_SPONSORS_B",
+    "data" : "DATA_260506104804-317072-gms_sponsors_b-*",
+    "stats" : {
+      "rowCount" : "21"
+    }
+  }, {
+    "name" : "GMS_SPONSOR_ACCT_DETAILS_B",
+    "data" : "DATA_260506104804-317072-gms_sponsor_acct_details_b-*",
+    "stats" : {
+      "rowCount" : "25"
+    }
+  }, {
+    "name" : "HZ_CONTACT_POINTS",
+    "data" : "DATA_260506104804-317072-hz_contact_points-*",
+    "stats" : {
+      "rowCount" : "767732"
+    }
+  }, {
+    "name" : "HZ_CONTACT_PREFERENCES",
+    "data" : "DATA_260506104804-317072-hz_contact_preferences-*",
+    "stats" : {
+      "rowCount" : "2837"
+    }
+  }, {
+    "name" : "HZ_CUSTOMER_PROFILES_F",
+    "data" : "DATA_260506104804-317072-hz_customer_profiles_f-*",
+    "stats" : {
+      "rowCount" : "509659"
+    }
+  }, {
+    "name" : "HZ_CUST_ACCT_SITES_ALL",
+    "data" : "DATA_260506104804-317072-hz_cust_acct_sites_all-*",
+    "stats" : {
+      "rowCount" : "553604"
+    }
+  }, {
+    "name" : "HZ_CUST_SITE_USES_ALL",
+    "data" : "DATA_260506104804-317072-hz_cust_site_uses_all-*",
+    "stats" : {
+      "rowCount" : "1241324"
+    }
+  }, {
+    "name" : "HZ_GROUP_PROFILES",
+    "data" : "DATA_260506104804-317072-hz_group_profiles-*",
+    "stats" : {
+      "rowCount" : "1214"
+    }
+  }, {
+    "name" : "HZ_LOCATIONS",
+    "data" : "DATA_260506104804-317072-hz_locations-*",
+    "stats" : {
+      "rowCount" : "685451"
+    }
+  }, {
+    "name" : "HZ_ORGANIZATION_PROFILES",
+    "data" : "DATA_260506104804-317072-hz_organization_profiles-*",
+    "stats" : {
+      "rowCount" : "653449"
+    }
+  }, {
+    "name" : "HZ_ORG_CONTACTS",
+    "data" : "DATA_260506104804-317072-hz_org_contacts-*",
+    "stats" : {
+      "rowCount" : "94319"
+    }
+  }, {
+    "name" : "HZ_PARTIES",
+    "data" : "DATA_260506104804-317072-hz_parties-*",
+    "stats" : {
+      "rowCount" : "1230986"
+    }
+  }, {
+    "name" : "HZ_PARTY_SITES",
+    "data" : "DATA_260506104804-317072-hz_party_sites-*",
+    "stats" : {
+      "rowCount" : "758333"
+    }
+  }, {
+    "name" : "HZ_PERSON_PROFILES",
+    "data" : "DATA_260506104804-317072-hz_person_profiles-*",
+    "stats" : {
+      "rowCount" : "543078"
+    }
+  }, {
+    "name" : "HZ_RELATIONSHIPS",
+    "data" : "DATA_260506104804-317072-hz_relationships-*",
+    "stats" : {
+      "rowCount" : "7211681"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_AnalyticsServiceAM_FndTreeTLPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_analyticsserviceam_fndtreetlpvo-*",
+    "stats" : {
+      "rowCount" : "7294"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_AnalyticsServiceAM_FndTreeVersionTLP1",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_analyticsserviceam_fndtreeversiontlp1-*",
+    "stats" : {
+      "rowCount" : "9450"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_LocationAM_HRLocationsPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_locationam_hrlocationspvo-*",
+    "stats" : {
+      "rowCount" : "2718"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_LocationAM_LocationDetailsTranslationPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_locationam_locationdetailstranslationpvo-*",
+    "stats" : {
+      "rowCount" : "5446"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_OrganizationAM_OrganizationUnitTranslationPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_organizationam_organizationunittranslationpvo-*",
+    "stats" : {
+      "rowCount" : "26014"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_PersonAM_GlobalPersonForETLPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_personam_globalpersonforetlpvo-*",
+    "stats" : {
+      "rowCount" : "128075"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_PersonAM_PersonDetailsPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_personam_persondetailspvo-*",
+    "stats" : {
+      "rowCount" : "168250"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_PersonAM_PersonNamePVOViewAll",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_personam_personnamepvoviewall-*",
+    "stats" : {
+      "rowCount" : "158170"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_PersonAM_PersonPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_personam_personpvo-*",
+    "stats" : {
+      "rowCount" : "158262"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_UserAM_UserPVO",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_useram_userpvo-*",
+    "stats" : {
+      "rowCount" : "83738"
+    }
+  }, {
+    "name" : "IBY_ACCT_PMT_PROFILES_TL",
+    "data" : "DATA_260506104804-317072-iby_acct_pmt_profiles_tl-*",
+    "stats" : {
+      "rowCount" : "536"
+    }
+  }, {
+    "name" : "IBY_PAYMENTS_ALL",
+    "data" : "DATA_260506104804-317072-iby_payments_all-*",
+    "stats" : {
+      "rowCount" : "2781"
+    }
+  }, {
+    "name" : "INV_ORG_PARAMETERS",
+    "data" : "DATA_260506104804-317072-inv_org_parameters-*",
+    "stats" : {
+      "rowCount" : "2789"
+    }
+  }, {
+    "name" : "INV_UNITS_OF_MEASURE_B",
+    "data" : "DATA_260506104804-317072-inv_units_of_measure_b-*",
+    "stats" : {
+      "rowCount" : "356"
+    }
+  }, {
+    "name" : "INV_UNITS_OF_MEASURE_TL",
+    "data" : "DATA_260506104804-317072-inv_units_of_measure_tl-*",
+    "stats" : {
+      "rowCount" : "712"
+    }
+  }, {
+    "name" : "OKC_K_HEADERS_ALL_B",
+    "data" : "DATA_260506104804-317072-okc_k_headers_all_b-*",
+    "stats" : {
+      "rowCount" : "2074"
+    }
+  }, {
+    "name" : "OKC_K_HEADERS_TL",
+    "data" : "DATA_260506104804-317072-okc_k_headers_tl-*",
+    "stats" : {
+      "rowCount" : "4148"
+    }
+  }, {
+    "name" : "PJC_EXP_ITEMS_ALL",
+    "data" : "DATA_260506104804-317072-pjc_exp_items_all-*",
+    "stats" : {
+      "rowCount" : "7543"
+    }
+  }, {
+    "name" : "PJF_CLASS_CATEGORIES_TL",
+    "data" : "DATA_260506104804-317072-pjf_class_categories_tl-*",
+    "stats" : {
+      "rowCount" : "74"
+    }
+  }, {
+    "name" : "PJF_CLASS_CODES_TL",
+    "data" : "DATA_260506104804-317072-pjf_class_codes_tl-*",
+    "stats" : {
+      "rowCount" : "1440"
+    }
+  }, {
+    "name" : "PJF_EXP_CATEGORIES_B",
+    "data" : "DATA_260506104804-317072-pjf_exp_categories_b-*",
+    "stats" : {
+      "rowCount" : "100"
+    }
+  }, {
+    "name" : "PJF_EXP_TYPES_B",
+    "data" : "DATA_260506104804-317072-pjf_exp_types_b-*",
+    "stats" : {
+      "rowCount" : "932"
+    }
+  }, {
+    "name" : "PJF_EXP_TYPES_TL",
+    "data" : "DATA_260506104804-317072-pjf_exp_types_tl-*",
+    "stats" : {
+      "rowCount" : "1868"
+    }
+  }, {
+    "name" : "PJF_PROJECTS_ALL_B",
+    "data" : "DATA_260506104804-317072-pjf_projects_all_b-*",
+    "stats" : {
+      "rowCount" : "9655"
+    }
+  }, {
+    "name" : "PJF_PROJECTS_ALL_TL",
+    "data" : "DATA_260506104804-317072-pjf_projects_all_tl-*",
+    "stats" : {
+      "rowCount" : "19310"
+    }
+  }, {
+    "name" : "PJF_PROJECT_CLASSES",
+    "data" : "DATA_260506104804-317072-pjf_project_classes-*",
+    "stats" : {
+      "rowCount" : "9380"
+    }
+  }, {
+    "name" : "PJF_PROJECT_PARTIES",
+    "data" : "DATA_260506104804-317072-pjf_project_parties-*",
+    "stats" : {
+      "rowCount" : "13053"
+    }
+  }, {
+    "name" : "PJF_PROJECT_STATUSES_TL",
+    "data" : "DATA_260506104804-317072-pjf_project_statuses_tl-*",
+    "stats" : {
+      "rowCount" : "144"
+    }
+  }, {
+    "name" : "PJF_PROJECT_TYPES_B",
+    "data" : "DATA_260506104804-317072-pjf_project_types_b-*",
+    "stats" : {
+      "rowCount" : "314"
+    }
+  }, {
+    "name" : "PJF_PROJECT_TYPES_TL",
+    "data" : "DATA_260506104804-317072-pjf_project_types_tl-*",
+    "stats" : {
+      "rowCount" : "628"
+    }
+  }, {
+    "name" : "PJF_PROJ_ELEMENTS_B",
+    "data" : "DATA_260506104804-317072-pjf_proj_elements_b-*",
+    "stats" : {
+      "rowCount" : "524787"
+    }
+  }, {
+    "name" : "PJF_PROJ_ELEMENTS_CF",
+    "data" : "DATA_260506104804-317072-pjf_proj_elements_cf-*",
+    "stats" : {
+      "rowCount" : "139841"
+    }
+  }, {
+    "name" : "PJF_PROJ_ELEMENTS_TL",
+    "data" : "DATA_260506104804-317072-pjf_proj_elements_tl-*",
+    "stats" : {
+      "rowCount" : "1049620"
+    }
+  }, {
+    "name" : "PJF_WORK_TYPES_TL",
+    "data" : "DATA_260506104804-317072-pjf_work_types_tl-*",
+    "stats" : {
+      "rowCount" : "78"
+    }
+  }, {
+    "name" : "POR_REQUISITION_HEADERS_ALL",
+    "data" : "DATA_260506104804-317072-por_requisition_headers_all-*",
+    "stats" : {
+      "rowCount" : "1012"
+    }
+  }, {
+    "name" : "POR_REQUISITION_LINES_ALL",
+    "data" : "DATA_260506104804-317072-por_requisition_lines_all-*",
+    "stats" : {
+      "rowCount" : "1973"
+    }
+  }, {
+    "name" : "POR_REQ_DISTRIBUTIONS_ALL",
+    "data" : "DATA_260506104804-317072-por_req_distributions_all-*",
+    "stats" : {
+      "rowCount" : "2117"
+    }
+  }, {
+    "name" : "POZ_BUS_CLASSIFICATIONS",
+    "data" : "DATA_260506104804-317072-poz_bus_classifications-*",
+    "stats" : {
+      "rowCount" : "423"
+    }
+  }, {
+    "name" : "POZ_SUPPLIERS",
+    "data" : "DATA_260506104804-317072-poz_suppliers-*",
+    "stats" : {
+      "rowCount" : "28431"
+    }
+  }, {
+    "name" : "POZ_SUPPLIER_SITES_ALL",
+    "data" : "DATA_260506104804-317072-poz_supplier_sites_all-*",
+    "stats" : {
+      "rowCount" : "80823"
+    }
+  }, {
+    "name" : "PO_ACTION_HISTORY",
+    "data" : "DATA_260506104804-317072-po_action_history-*",
+    "stats" : {
+      "rowCount" : "10215"
+    }
+  }, {
+    "name" : "PO_DISTRIBUTIONS_ALL",
+    "data" : "DATA_260506104804-317072-po_distributions_all-*",
+    "stats" : {
+      "rowCount" : "6157"
+    }
+  }, {
+    "name" : "PO_DOCUMENT_TYPES_ALL_TL",
+    "data" : "DATA_260506104804-317072-po_document_types_all_tl-*",
+    "stats" : {
+      "rowCount" : "2724"
+    }
+  }, {
+    "name" : "PO_DOC_STYLE_LINES_TL",
+    "data" : "DATA_260506104804-317072-po_doc_style_lines_tl-*",
+    "stats" : {
+      "rowCount" : "496"
+    }
+  }, {
+    "name" : "PO_GA_ORG_ASSIGNMENTS",
+    "data" : "DATA_260506104804-317072-po_ga_org_assignments-*",
+    "stats" : {
+      "rowCount" : "540"
+    }
+  }, {
+    "name" : "PO_HEADERS_ALL",
+    "data" : "DATA_260506104804-317072-po_headers_all-*",
+    "stats" : {
+      "rowCount" : "1808"
+    }
+  }, {
+    "name" : "PO_LINES_ALL",
+    "data" : "DATA_260506104804-317072-po_lines_all-*",
+    "stats" : {
+      "rowCount" : "8640"
+    }
+  }, {
+    "name" : "PO_LINE_LOCATIONS_ALL",
+    "data" : "DATA_260506104804-317072-po_line_locations_all-*",
+    "stats" : {
+      "rowCount" : "6648"
+    }
+  }, {
+    "name" : "PO_NEGOTIATION_LINE",
+    "data" : "DATA_260506104804-317072-po_negotiation_line-*",
+    "stats" : {
+      "rowCount" : "328073"
+    }
+  }, {
+    "name" : "PO_VERSIONS",
+    "data" : "DATA_260506104804-317072-po_versions-*",
+    "stats" : {
+      "rowCount" : "2075"
+    }
+  }, {
+    "name" : "RCS_ITEM_UOM_CONVERSIONS_NONSTD",
+    "data" : "DATA_260506104804-317072-rcs_item_uom_conversions_nonstd-*",
+    "stats" : {
+      "rowCount" : "15709"
+    }
+  }, {
+    "name" : "RCV_SHIPMENT_HEADERS",
+    "data" : "DATA_260506104804-317072-rcv_shipment_headers-*",
+    "stats" : {
+      "rowCount" : "283"
+    }
+  }, {
+    "name" : "RCV_SHIPMENT_LINES",
+    "data" : "DATA_260506104804-317072-rcv_shipment_lines-*",
+    "stats" : {
+      "rowCount" : "359"
+    }
+  }, {
+    "name" : "RCV_TRANSACTIONS",
+    "data" : "DATA_260506104804-317072-rcv_transactions-*",
+    "stats" : {
+      "rowCount" : "618"
+    }
+  }, {
+    "name" : "XLA_ACCTG_METHODS_TL",
+    "data" : "DATA_260506104804-317072-xla_acctg_methods_tl-*",
+    "stats" : {
+      "rowCount" : "168"
+    }
+  }, {
+    "name" : "XLA_AE_HEADERS",
+    "data" : "DATA_260506104804-317072-xla_ae_headers-*",
+    "stats" : {
+      "rowCount" : "214736"
+    }
+  }, {
+    "name" : "XLA_AE_LINES",
+    "data" : "DATA_260506104804-317072-xla_ae_lines-*",
+    "stats" : {
+      "rowCount" : "727545"
+    }
+  }, {
+    "name" : "XLA_DISTRIBUTION_LINKS",
+    "data" : "DATA_260506104804-317072-xla_distribution_links-*",
+    "stats" : {
+      "rowCount" : "790007"
+    }
+  }, {
+    "name" : "XLA_EVENTS",
+    "data" : "DATA_260506104804-317072-xla_events-*",
+    "stats" : {
+      "rowCount" : "56577"
+    }
+  }, {
+    "name" : "XLA_EVENT_CLASSES_TL",
+    "data" : "DATA_260506104804-317072-xla_event_classes_tl-*",
+    "stats" : {
+      "rowCount" : "628"
+    }
+  }, {
+    "name" : "XLA_EVENT_TYPES_TL",
+    "data" : "DATA_260506104804-317072-xla_event_types_tl-*",
+    "stats" : {
+      "rowCount" : "2772"
+    }
+  }, {
+    "name" : "XLA_TRANSACTION_ENTITIES",
+    "data" : "DATA_260506104804-317072-xla_transaction_entities-*",
+    "stats" : {
+      "rowCount" : "55214"
+    }
+  }, {
+    "name" : "XLE_ENTITY_PROFILES",
+    "data" : "DATA_260506104804-317072-xle_entity_profiles-*",
+    "stats" : {
+      "rowCount" : "1978"
+    }
+  }, {
+    "name" : "ZX_JURISDICTIONS_B",
+    "data" : "DATA_260506104804-317072-zx_jurisdictions_b-*",
+    "stats" : {
+      "rowCount" : "144843"
+    }
+  }, {
+    "name" : "ZX_JURISDICTIONS_TL",
+    "data" : "DATA_260506104804-317072-zx_jurisdictions_tl-*",
+    "stats" : {
+      "rowCount" : "289686"
+    }
+  }, {
+    "name" : "ZX_LINES_SUMMARY",
+    "data" : "DATA_260506104804-317072-zx_lines_summary-*",
+    "stats" : {
+      "rowCount" : "902"
+    }
+  }, {
+    "name" : "ZX_RATES_B",
+    "data" : "DATA_260506104804-317072-zx_rates_b-*",
+    "stats" : {
+      "rowCount" : "18274"
+    }
+  }, {
+    "name" : "ZX_RATES_TL",
+    "data" : "DATA_260506104804-317072-zx_rates_tl-*",
+    "stats" : {
+      "rowCount" : "36564"
+    }
+  }, {
+    "name" : "ZX_REGIMES_B",
+    "data" : "DATA_260506104804-317072-zx_regimes_b-*",
+    "stats" : {
+      "rowCount" : "389"
+    }
+  }, {
+    "name" : "ZX_REGIMES_TL",
+    "data" : "DATA_260506104804-317072-zx_regimes_tl-*",
+    "stats" : {
+      "rowCount" : "778"
+    }
+  }, {
+    "name" : "ZX_TAXES_B",
+    "data" : "DATA_260506104804-317072-zx_taxes_b-*",
+    "stats" : {
+      "rowCount" : "1412"
+    }
+  }, {
+    "name" : "ZX_TAXES_TL",
+    "data" : "DATA_260506104804-317072-zx_taxes_tl-*",
+    "stats" : {
+      "rowCount" : "2832"
+    }
+  }, {
+    "name" : "ZX_WHT_LINES_SUMMARY",
+    "data" : "DATA_260506104804-317072-zx_wht_lines_summary-*",
+    "stats" : {
+      "rowCount" : "141"
+    }
+  }, {
+    "name" : "faw_db_sql_apselfassessedtaxdistall",
+    "data" : "DATA_260506104804-317072-faw_db_sql_apselfassessedtaxdistall-*",
+    "stats" : {
+      "rowCount" : "86"
+    }
+  }, {
+    "name" : "faw_db_sql_gmsawardfundingsb",
+    "data" : "DATA_260506104804-317072-faw_db_sql_gmsawardfundingsb-*",
+    "stats" : {
+      "rowCount" : "1222"
+    }
+  }, {
+    "name" : "faw_db_sql_pjfindrateschb",
+    "data" : "DATA_260506104804-317072-faw_db_sql_pjfindrateschb-*",
+    "stats" : {
+      "rowCount" : "99"
+    }
+  }, {
+    "name" : "AP_INV_APRVL_HIST_ALL_ACTION_DATE",
+    "data" : "DATA_260506104804-317072-ap_inv_aprvl_hist_all_action_date-*",
+    "stats" : {
+      "rowCount" : "10428"
+    }
+  }, {
+    "name" : "FLEX_BI_Account_VI_ALL",
+    "data" : "DATA_260506104804-317072-flex_bi_account_vi_all-*",
+    "stats" : {
+      "rowCount" : "0"
+    }
+  }, {
+    "name" : "HcmTopModelAnalyticsGlobalAM_UserAM_UserPVO_Person",
+    "data" : "DATA_260506104804-317072-hcmtopmodelanalyticsglobalam_useram_userpvo_person-*",
+    "stats" : {
+      "rowCount" : "79109"
+    }
+  }, {
+    "name" : "RCS_ITEM_UOM_CONVERSIONS_STD",
+    "data" : "DATA_260506104804-317072-rcs_item_uom_conversions_std-*",
+    "stats" : {
+      "rowCount" : "4266"
+    }
+  }, {
+    "name" : "PO_AGENT_ASSIGNMENTS",
+    "data" : "DATA_260506104804-317072-po_agent_assignments-*",
+    "stats" : {
+      "rowCount" : "7083"
+    }
+  } ],
+  "fawDWHBucket" : "oci://adapa_dwh@fawdev/FUSION/",
+  "fawDWHBaseBucket" : "oci://adapa_dwh@fawdev/",
+  "useFSS" : false,
+  "fawAppsBucket" : "oci://adapa_apps@idqqyaffrcs8/",
+  "processName" : "WAREHOUSE_REFRESH_ONBOARDING",
+  "functionalAreaName" : "Accounts Payable",
+  "functionalAreaCode" : "FA_AP",
+  "cadwUser" : "DEV11$DW",
+  "tnsName" : "pipe134adw",
+  "walletPath" : "oci://pipe134_OPS_3@idqqyaffrcs8/fawdev.DEV11/260506104804/FAW_2605061048041217670666.zip",
+  "cadwPasswordOcid" : "ocid1.vaultsecret.oc1.ap-mumbai-1.amaaaaaaehre6byakox7xszpqjszcdrdolizjjb22ksyrukiexwddchujmtq",
+  "maxRecordsPerFile" : "1000000",
+  "ignoreDqChecks" : "true",
+  "skipDqChecks" : "false",
+  "datasourceId" : "4299a0a5-224b-4915-ab28-1f3ea90919ad",
+  "dataSourceType" : "FUSION",
+  "connectionId" : "FUSION",
+  "globalJmcProperties" : {
+    "ETL_SKIP_DQ_CHECKS" : "FALSE",
+    "ETL_DFS_OBJ_MODEL_VERSION" : "26.5.1",
+    "ETL_DFS_OVERRIDE_APPS_BINARIES" : "'{\"transformEngineJar\":\"oax-transform-engine.jar\"}'",
+    "ETL_DFS_ENABLE_HIERARCHY_OPERATOR" : "TRUE",
+    "ETL_DFS_RERUN_APP_CAPACITY" : [ {
+      "errorPriority" : 1,
+      "errorList" : [ {
+        "errorName" : "OUT_OF_MEMORY",
+        "exceptionList" : [ "org.apache.spark.shuffle.FetchFailedException", "org.apache.spark.SparkException: Job aborted" ],
+        "capacityFlag" : "INCREASE",
+        "noOfExecutorsPercentage" : 50,
+        "driverAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 8,
+          "memory" : 256
+        },
+        "executorAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 16,
+          "memory" : 256
+        },
+        "shapeName" : "FLEX_E4",
+        "sparkConfigOverrideAbsolute" : null
+      }, {
+        "errorName" : "ADW_STORAGE",
+        "exceptionList" : [ "ORA-01652: unable to extend temp segment" ],
+        "capacityFlag" : "DECREASE",
+        "noOfExecutorsPercentage" : 50,
+        "driverAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 8,
+          "memory" : 256
+        },
+        "executorAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 16,
+          "memory" : 256
+        },
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : null
+      }, {
+        "errorName" : "CAPACITY_LIMIT",
+        "exceptionList" : [ "Data Flow service is experiencing capacity limitation", "Please retry in a few minutes, or use a different shape" ],
+        "capacityFlag" : "NEXT_PRIORITY",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : null
+      }, {
+        "errorName" : "CAPACITY_LIMIT",
+        "exceptionList" : [ "The specified time in spark.dataflow.acquireQuotaTimeout exceeded to acquired quota for the run. Please wait for runs to finish or contact your Administrator to increase the limits then resubmit the run or use a different VM shape" ],
+        "capacityFlag" : "NEXT_PRIORITY",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : null
+      }, {
+        "errorName" : "CAPACITY_LIMIT",
+        "exceptionList" : [ "Failed to allocate resources for run" ],
+        "capacityFlag" : "NEXT_PRIORITY",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : null
+      }, {
+        "errorName" : "BROADCAST_UPDATE",
+        "exceptionList" : [ "org.apache.spark.SparkException:", "disable broadcast join by setting spark.sql.autoBroadcastJoinThreshold" ],
+        "capacityFlag" : "DISABLE",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : {
+          "override" : {
+            "spark.sql.autoBroadcastJoinThreshold" : "-1"
+          }
+        }
+      }, {
+        "errorName" : "BROADCAST_UPDATE",
+        "exceptionList" : [ "org.apache.spark.SparkException:", "Cannot broadcast the table that is larger than" ],
+        "capacityFlag" : "DISABLE",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : {
+          "override" : {
+            "spark.sql.autoBroadcastJoinThreshold" : "-1"
+          }
+        }
+      }, {
+        "errorName" : "CAPACITY_LIMIT",
+        "exceptionList" : [ "\"code\":\"LimitExceeded\"", "The resources you have requested for this run exceed the tenant's Data Flow quota limit" ],
+        "capacityFlag" : "NEXT_PRIORITY",
+        "noOfExecutorsPercentage" : null,
+        "driverAbsolute" : null,
+        "executorAbsolute" : null,
+        "shapeName" : null,
+        "sparkConfigOverrideAbsolute" : null
+      } ]
+    }, {
+      "errorPriority" : 2,
+      "errorList" : [ {
+        "errorName" : "OUT_OF_MEMORY",
+        "exceptionList" : [ "ExecutorLostFailure", "org.apache.spark.SparkException: Job aborted" ],
+        "capacityFlag" : "INCREASE",
+        "noOfExecutorsPercentage" : 50,
+        "driverAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 8,
+          "memory" : 256
+        },
+        "executorAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 16,
+          "memory" : 256
+        },
+        "shapeName" : "FLEX_E4",
+        "sparkConfigOverrideAbsolute" : null
+      } ]
+    }, {
+      "errorPriority" : 3,
+      "errorList" : [ {
+        "errorName" : "OUT_OF_MEMORY",
+        "exceptionList" : [ "org.apache.spark.SparkException: Job aborted", "java.lang.OutOfMemoryError:" ],
+        "capacityFlag" : "INCREASE",
+        "noOfExecutorsPercentage" : 50,
+        "driverAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 8,
+          "memory" : 256
+        },
+        "executorAbsolute" : {
+          "shape" : "VM.Standard.E4.Flex",
+          "ocpu" : 16,
+          "memory" : 256
+        },
+        "shapeName" : "FLEX_E4",
+        "sparkConfigOverrideAbsolute" : null
+      } ]
+    } ],
+    "SYS_ACTPLN_FUNCTIONAL_AREA_CODE" : "FA_AP",
+    "ETL_SOURCE_VERSION" : "BASE",
+    "ETL_FAW_VERSION" : "26.05",
+    "ETL_DFS_COMPUTE_SHAPES" : "FLEX_E5,STANDARD,AMPERE_A1",
+    "SYS_REP_DMTAGS" : "{\n  \"26.01\" : \"v2551_2601_v25.0.0-integration_tag_13Apr2026_01\",\n  \"25.10\" : \"v2430_2510_v24.0.0-integration_tag_13Apr2026_01\",\n  \"26.03\" : \"v2582_2603_v25.8.2-integration_tag_26Mar2026_01\",\n  \"25.12\" : \"v2460_2512_v24.5.1-integration_tag_13Apr2026_01\",\n  \"26.05\" : \"v2651_2605_v26.5.1-integration_tag_13Apr2026_01\",\n  \"26.04\" : \"v2600_2604_v26.0.0-integration_tag_13Apr2026_01\"\n}",
+    "ETL_DFS_ENABLE_HYPER_PARALLEL_RUN" : "FALSE",
+    "SYS_ACTPLN_ACTION" : "OnboardAdHoc",
+    "ETL_DATA_LOSS_EXCL_TABLE_LIST" : "DW_DMD_PILLARS,DW_DMD_FUNCTIONAL_AREAS,DW_DMD_PILLAR_FUNCTIONAL_AREA_MAP,DW_DMD_EXT_TABLES,DW_DMD_EXT_TABLE_COLUMNS,DW_DMD_EXT_TABLE_DOMAINS,DW_DMD_EXT_TABLE_JOIN_INFO,DW_DMD_EXT_TABLE_SUBJECT_AREA_MAP,DW_TARGET_EXTENSION_MAPPINGS_DFG,DW_ENRICHMENT_TABLE_DETAILS,DW_DMD_EXT_FUNC_AREA_TABLE_MAP,DW_DMD_EXT_FUNCTIONAL_AREAS,DW_WH_REFRESH_SUMMARY,DW_DMD_TABLE_DOMAINS,DW_WH_REFRESH_DETAILS,DW_ERR_RECORDS,DW_ERR_RECORD_STRUCTURE,DW_AP_SLA_AGING_SUPPLIER_CA,DW_GL_SLA_RECON_FISCAL_DAY_D,DW_GL_SLA_RECONCILIATION_CF,DW_GL_SLA_RECON_CF,DW_AP_SLA_AGING_INVOICE_CA,DW_AP_SLA_INVOICE_SCHEDULE_CF,DW_AR_SLA_AGING_INVOICE_CA,DW_AR_SLA_AGING_CUSTOMER_CA,DW_AR_AGING_RECEIPT_CA,DW_AR_AGING_RCPT_CUSTOMER_CA,DW_GL_BALANCE_F,DW_GL_JOURNAL_F,DW_GL_VARIANCE_CF,DW_AP_PREDICTION_BUCKETS_P,DW_AP_PREDICTION_SUPPLIER_RISK_BUCKETS_P,DW_AP_PREDICTION_P,DW_AP_PREDICTION_SUPPLIER_RISK_P,DW_AP_PREDICTION_PROFILE_P,DW_AP_PREDICTION_SUPPLIER_RISK_EXPLANATION_P,DW_AP_PREDICTION_EXPLANATION_P,DW_AP_PREDICTION_EXPLANATION_TL,DW_AR_PREDICTION_CUSTOMER_RISK_DECILES_P,DW_AR_PREDICTION_DECILES_P,DW_AR_PREDICTION_P,DW_AR_PREDICTION_CUSTOMER_RISK_P,DW_PRFL_MATCHING_SCORES_P,DW_PRFL_MATCHING_UPSKILLING_INFO_P,DW_PRFL_MATCHING_UNPROCESSED_JOBS_P,DW_PRFL_MATCHING_UNPROCESSED_PERSONS_P,DW_CONTENT_PARAM_CONFIG,DW_GL_VARIANCES_CF,DW_PROJECT_COMMITMENT_CF,DW_PROJECT_PARTY_D,DW_PROJECT_CUSTOMER_D,DW_CST_GROSS_MARGIN_DETAILS_CF,DW_CST_ITEM_COST_CF,DW_INV_ONHAND_BALANCE_CF,DW_OM_BACK_TO_BACK_SUPPLY_DETAILS_CF,DW_OM_FULFILLMENT_CHARGE_COMPONENTS_CF,DW_OM_ORDER_TOTALS_CF,DW_EMPLOYEE_EXPENSE_ANOMALY_P,DW_EMPLOYEE_EXPENSE_ANOMALY_REPORT_LEVEL_P,DW_DUPLICATE_INVOICE_DETECTION_P,DW_DUPLICATE_INVOICE_DETECTION_CLUSTERS_P,DW_AP_PREDICTION_SNAPSHOT_P,DW_AR_PREDICTION_SNAPSHOT_P,DW_PROC_SUPPLIER_SELECTION_PREDICTION_P,DW_PROC_SUPPLIER_SELECTION_UNPROCESSED_REQUISITIONS_P,DW_PROCUREMENT_DELAY_PREDICTION_SCHEDULE_P,DW_PROCUREMENT_DELAY_PREDICTION_SCHEDULE_SNAPSHOT_P,DW_PROCUREMENT_DELAY_PREDICTION_PO_P,DW_PROCUREMENT_DELAY_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_SALES_ORDER_FULFILLMENT_PREDICTION_LINES_P,DW_SALES_ORDER_FULFILLMENT_PREDICTION_HEADER_P,DW_SALES_ORDER_FULFILLMENT_PREDICTION_DECILE_ANALYSIS_P,DW_SALES_ORDER_FULFILLMENT_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_INVENTORY_MINMAX_PREDICTION_DETAILS_P,DW_INVENTORY_MINMAX_PREDICTION_OVERALL_P,DW_INVENTORY_MINMAX_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_AR_PAYMENT_DATE_PREDICTION_SNAPSHOT_P,DW_AP_PREDICTION_SUPPLIER_RISK_SNAPSHOT_P,DW_AR_PREDICTION_CUSTOMER_RISK_SNAPSHOT_P,DW_DD_PREDICTION_P,DW_DD_PREDICTION_SNAPSHOT_P,DW_PROCUREMENT_ANOMALY_P,DW_SALES_FORECASTING_LINES_PREDICTION_P,DW_SALES_FORECASTING_LINES_PREDICTION_SNAPSHOT_P,DW_SALES_FORECASTING_LINES_PREDICTION_SNAPSHOT_CONTROL_P,DW_SALES_FORECASTING_PREDICTION_P,DW_SALES_FORECASTING_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_SALES_FORECASTING_PREDICTION_DECILE_P,DW_SALES_FORECASTING_PREDICTION_DATA_QUALITY_INDEX_P,DW_AP_INVOICE_DISTRIBUTION_ANOMALY_P,DW_AP_INVOICE_ANOMALY_P,DW_AP_INVOICE_DISTRIBUTION_ANOMALY_EXPLANATION_P,DW_OPEX_PREDICTION_P,DW_OPEX_PREDICTION_SNAPSHOT_P,DW_OPEX_PREDICTION_SUB_EXPENSE_LEVEL_P,DW_OPEX_PREDICTION_SUB_EXPENSE_LEVEL_SNAPSHOT_P,DW_OPEX_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_OPEX_PREDICTION_LOOKBACK_SUB_EXPENSE_LEVEL_TRUTH_VS_PREDICTIONS_P,DW_ACCRUAL_PREDICTION_P,DW_ACCRUAL_PREDICTION_SNAPSHOT_P,DW_ACCRUAL_PREDICTION_LOOKBACK_TRUTH_VS_PREDICTIONS_P,DW_PAY_EQUITY_SSEG_P,DW_PAY_EQUITY_REGRESSION_RESULTS_P,DW_PAY_EQUITY_FAVORED_PROTECTED_FEATURES_P,DW_PAY_EQUITY_EXPECTED_PAY_P,DW_PAY_EQUITY_EMP_MISSING_DATA_DETAILS_P,DW_PAY_EQUITY_EMP_MISSING_DATA_SUMMARY_P,DW_EMPLOYEE_FLIGHT_RISK_PREDICTION_OVERALL_P,DW_EMPLOYEE_FLIGHT_RISK_PREDICTION_DECILE_P,DW_EMPLOYEE_FLIGHT_RISK_PREDICTION_EXPLANATION_P",
+    "ETL_IGNORE_DATA_LOSS_DQ_CHECKS" : "TRUE",
+    "ETL_INITIAL_EXTRACT_DATE" : "2021-01-01 00:00:00.000000000"
+  },
+  "objectModelVersion" : "V0",
+  "checkInvalidRecords" : false,
+  "asOfDateTime" : 1778063750000,
+  "pruneInSeconds" : 86400,
+  "isAsOfDateFeatureEnabled" : true,
+  "isJobLoCodeInteractive" : false
+}
