@@ -1,5 +1,6 @@
 package me.adapa.executables
 
+import com.oracle.bmc.model.BmcException
 import com.oracle.bmc.dataintegration.model.PrimaryKey
 import me.adapa.entities.{BaseDataLoaderConfig, Columns}
 import me.adapa.utilities.{BloomFilterUtils, JsonUtil}
@@ -84,7 +85,7 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
 
     val normalizedDataFrame = addMissingSchemaColumns(rawDataFrame, expectedColumns)
     val validatedDataFrame = validateAndCastDataFrame(normalizedDataFrame, schema)
-    val noparts:Int = (noOfExtractedRows/20000)
+    val noparts:Int = (noOfExtractedRows/50000)
     val validRecords = validatedDataFrame
       .filter(size(col(ValidationErrorsColumn)) === 0)
       .select(schema.map(c => col(c.colName)): _*)
@@ -119,24 +120,30 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
     } else {
       writer.save(dataSetOutputPath)
     }
-    val currentState = JsonUtil.readCurrentDataSetState(outputBucketPath + "Basedata/"+ datasetName + "/metadata/current.json")
+    val currentStatePath = outputBucketPath + "Basedata/"+ datasetName + "/metadata/current.json"
+    val currentState = try {
+      Some(JsonUtil.readCurrentDataSetState(currentStatePath))
+    } catch {
+      case e: BmcException if e.getStatusCode == 404 => None
+    }
 
-    val candidateFileList = BloomFilterUtils.selectCandidateParquetFiles(validRecords,primaryKeyColumn = primaryKeycolumn,currentState.bloomFilters,BloomFilterUtils.loadBloomFromStorage)
-    val existingRowsDF = sparkSession.read.format("parquet").load(candidateFileList: _*)
-    // Construct Bloom Filters on the parititions
-
-    // Performing considation
-    // read current state
-
-    val untouchedRows = existingRowsDF.join(validatedDataFrame,primaryKeycolumn, "leftanti")
-    val Job_ProcessRecords = validRecords.union(untouchedRows)
-    val loadBloomFilters = BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(Job_ProcessRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath)
-    val affectedBlooms: Map[String, List[String]] =  BloomFilterUtils.affectedKeysWithUnaffectedValues(currentState.bloomFilters, candidateFileList)
-    val unAffectedBlooms: Map[String, List[String]]  = currentState.bloomFilters.filterKeys(bloomKey => !affectedBlooms.contains(bloomKey))
-    val newBloomFilters: Map[String, List[String]] = affectedBlooms.values.map((parquetFilterthatneedstobeindexedd) => {
-      BloomFilterUtils.constructandWriteBloomfiltersforParquetData(parquetFilterthatneedstobeindexedd,primaryKeycolumn,metaDataSetOutputPath)
-    }).flatten.toMap
-    val reworkedBlooms: Map[String,List[String]] = newBloomFilters ++ unAffectedBlooms ++ loadBloomFilters
+    val reworkedBlooms: Map[String, List[String]] = currentState match {
+      case None =>
+        // First load: there are no prior rows or bloom filters to merge.
+        BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(validRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath).toMap
+      case Some(state) =>
+        val candidateFileList = BloomFilterUtils.selectCandidateParquetFiles(validRecords,primaryKeyColumn = primaryKeycolumn,state.bloomFilters,BloomFilterUtils.loadBloomFromStorage)
+        val existingRowsDF = sparkSession.read.format("parquet").load(candidateFileList: _*)
+        val untouchedRows = existingRowsDF.join(validatedDataFrame,primaryKeycolumn, "leftanti")
+        val processedRecords = validRecords.union(untouchedRows)
+        val loadBloomFilters = BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(processedRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath)
+        val affectedBlooms = BloomFilterUtils.affectedKeysWithUnaffectedValues(state.bloomFilters,candidateFileList)
+        val unAffectedBlooms = state.bloomFilters.filterKeys(bloomKey => !affectedBlooms.contains(bloomKey))
+        val newBloomFilters = affectedBlooms.values.map(files => {
+          BloomFilterUtils.constructandWriteBloomfiltersforParquetData(files,primaryKeycolumn,metaDataSetOutputPath)
+        }).flatten.toMap
+        newBloomFilters ++ unAffectedBlooms ++ loadBloomFilters
+    }
     JsonUtil.writeMetaDatajson(jobId,reworkedBlooms.values.flatten.toList, reworkedBlooms,metaDataSetOutputPath)
   }
 

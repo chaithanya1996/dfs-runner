@@ -55,6 +55,7 @@ object BloomFilterUtils {
     val expectedInsertions = 100000000L
     val falsePositiveProbability = 0.01
     val dataDWHoutputPath = OCIUtil.parseOciPath(dataOutputPath)
+    System.out.println(s"Getting List of Objects at: $dataOutputPath")
     val listLoadObjects = OCIUtil.listAllObjects(dataDWHoutputPath.right.get.namespace, dataDWHoutputPath.right.get.bucket, dataDWHoutputPath.right.get.prefix)
     val dataFileLocation = mutable.HashMap[String, List[String]]()
     val metadataDWHoutputPath = OCIUtil.parseOciPath(metaDataOutputPath)
