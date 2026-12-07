@@ -11,14 +11,13 @@ import scala.collection.mutable
 
 object BloomFilterUtils {
 
-  var _sparkSession: SparkSession = DataFlowSparkSession.getSparkSession("DATAFLOW")
-
-  def constructandWriteBloomfiltersforParquetData(parquetFilePaths: List[String], cols: String, metaDataOutputPath: String): mutable.Map[String, List[String]] = {
+  def constructandWriteBloomfiltersforParquetData(parquetFilePaths: List[String], cols: String, metaDataOutputPath: String, sparkSession: SparkSession): mutable.Map[String, List[String]] = {
+    val region = DataFlowSparkSession.getCurrentOciRegion(sparkSession)
     val expectedInsertions = 100000000L
     val falsePositiveProbability = 0.01
     var bloomPath = ""
     val metadataDWHoutputPath = OCIUtil.parseOciPath(metaDataOutputPath)
-    val inputDF = _sparkSession.read.parquet(parquetFilePaths: _*)
+    val inputDF = sparkSession.read.parquet(parquetFilePaths: _*)
     val keysRDD = inputDF
       .select(inputDF.col(cols).cast("string")).repartition(1)
       .na.drop()
@@ -41,7 +40,7 @@ object BloomFilterUtils {
         val outputStream = new ByteArrayOutputStream()
         bloomFilter.writeTo(outputStream)
         val bloomBytes = outputStream.toByteArray
-        OCIUtil.putObject(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, bloomPath, bloomBytes)
+        OCIUtil.putObject(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, bloomPath, bloomBytes, region)
       }
       Iterator(bloomPath)
     })
@@ -51,14 +50,35 @@ object BloomFilterUtils {
   }
 
   def constructmetaDataForSparkDatasetAndWrite(df: DataFrame, cols: Seq[String], dataOutputPath: String, metaDataOutputPath: String): mutable.Map[String, List[String]]  = {
-    // Bloom filter configuration
-    val expectedInsertions = 100000000L
+    val region = DataFlowSparkSession.getCurrentOciRegion(df.sparkSession)
+    val expectedInsertions = 1000000L
     val falsePositiveProbability = 0.01
     val dataDWHoutputPath = OCIUtil.parseOciPath(dataOutputPath)
-    System.out.println(s"Getting List of Objects at: $dataOutputPath")
-    val listLoadObjects = OCIUtil.listAllObjects(dataDWHoutputPath.right.get.namespace, dataDWHoutputPath.right.get.bucket, dataDWHoutputPath.right.get.prefix)
-    val dataFileLocation = mutable.HashMap[String, List[String]]()
+    val listLoadObjects = OCIUtil.listAllObjects(dataDWHoutputPath.right.get.namespace, dataDWHoutputPath.right.get.bucket, dataDWHoutputPath.right.get.prefix,ossRegion = region)
     val metadataDWHoutputPath = OCIUtil.parseOciPath(metaDataOutputPath)
+    val dataFileLocation = mutable.HashMap[String, List[String]]()
+    require(metadataDWHoutputPath.isRight, s"Invalid metadata output path: $metaDataOutputPath")
+
+    val filesByPartitionBuilder = mutable.HashMap.empty[Int, mutable.ListBuffer[String]]
+    listLoadObjects.foreach { file =>
+      val objectName = file.getName
+      val fileName = objectName.substring(objectName.lastIndexOf('/') + 1)
+      if (fileName.startsWith("part-") && fileName.length >= 10) {
+        val partitionDigits = fileName.substring(5, 10)
+        if (partitionDigits.forall(_.isDigit)) {
+          val partitionId = partitionDigits.toInt
+          val objectPath = s"oci://${dataDWHoutputPath.right.get.bucket}@${dataDWHoutputPath.right.get.namespace}/$objectName"
+          filesByPartitionBuilder.getOrElseUpdate(partitionId, mutable.ListBuffer.empty[String]) += objectPath
+        }
+      }
+    }
+    val filesByPartition = filesByPartitionBuilder.iterator.map { case (id, paths) => id -> paths.toList }.toMap
+
+
+    val filesByPartitionBroadcast = df.sparkSession.sparkContext.broadcast(filesByPartition)
+    val bucket = metadataDWHoutputPath.right.get.bucket
+    val namespace = metadataDWHoutputPath.right.get.namespace
+    val metadataPrefix = metadataDWHoutputPath.right.get.prefix
 
     cols.foreach(colName => {
       val keysRDD = df
@@ -67,47 +87,35 @@ object BloomFilterUtils {
         .rdd
         .map(row => row.getString(0))
 
-      val bloomFilterInfo = keysRDD.mapPartitionsWithIndex((partIndx, iterator) => {
-        val bloomFilter =
-          BloomFilter.create[CharSequence](
+      val bloomEntries = keysRDD.mapPartitionsWithIndex { (partitionId, keys) =>
+        if (!keys.hasNext) Iterator.empty
+        else {
+          val bloomFilter = BloomFilter.create[CharSequence](
             Funnels.stringFunnel(StandardCharsets.UTF_8),
             expectedInsertions,
             falsePositiveProbability
           )
-        iterator.foreach { key =>
-          bloomFilter.put(key)
-        }
-
-        // write bloom filter
-
-        val bloomPath = metadataDWHoutputPath.right.get.prefix + "bloom-" + partIndx
-        if (metadataDWHoutputPath.isRight) {
+          keys.foreach(bloomFilter.put)
+          val bloomObjectName = s"${metadataPrefix}bloom-${colName}-$partitionId"
           val outputStream = new ByteArrayOutputStream()
           bloomFilter.writeTo(outputStream)
-          val bloomBytes = outputStream.toByteArray
-          OCIUtil.putObject(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, bloomPath, bloomBytes)
+          OCIUtil.putObject(bucket, namespace, bloomObjectName, outputStream.toByteArray, region)
+          val parquetFiles = filesByPartitionBroadcast.value.getOrElse(partitionId, Seq.empty).toList
+          val bloomPath = s"oci://$bucket@$namespace/$bloomObjectName"
+          Iterator.single(bloomPath -> parquetFiles)
         }
-        dataFileLocation.put(bloomPath, OCIUtil.getPartFiles(listLoadObjects, partIndx).map(_.getName))
+      }.collect()
 
-        Iterator(partIndx, bloomFilter, metadataDWHoutputPath.right.get)
-      }, preservesPartitioning = true)
-
-//      // Convert HashMap to JSON
-//      val mapper = new ObjectMapper()
-//      val json = mapper.writeValueAsString(dataFileLocation)
-//
-//      // Convert JSON to bytes
-//      val bytes = json.getBytes(StandardCharsets.UTF_8)
-//      val inputStream = new ByteArrayInputStream(bytes)
-//      OCIUtil.putObject(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, metadataDWHoutputPath.right.get.prefix + "metadata.json" +, inputStream)
+      bloomEntries.foreach { case (bloomPath, parquetFiles) =>
+        if (parquetFiles.nonEmpty) dataFileLocation.put(bloomPath, parquetFiles)
+      }
     })
-    // Extract keys
+    filesByPartitionBroadcast.unpersist(blocking = false)
     dataFileLocation
   }
 
-  def loadBloomFromStorage(bloomPath: String): BloomFilter[CharSequence] = {
-
-    val bloomFilterString = OCIUtil.fetchOCIObject(OCIUtil.parseOciPath(bloomPath).right.get)
+  def loadBloomFromStorage(region:String)(bloomPath: String): BloomFilter[CharSequence] = {
+    val bloomFilterString = OCIUtil.fetchOCIObject(OCIUtil.parseOciPath(bloomPath).right.get,region)
     val input = new ByteArrayInputStream(bloomFilterString.getBytes())
     try {
       BloomFilter.readFrom[CharSequence](

@@ -3,8 +3,8 @@ package me.adapa.executables
 import com.oracle.bmc.model.BmcException
 import com.oracle.bmc.dataintegration.model.PrimaryKey
 import me.adapa.entities.{BaseDataLoaderConfig, Columns}
-import me.adapa.utilities.{BloomFilterUtils, JsonUtil}
-import me.adapa.utilities.JsonUtil.{ readInputDataSetsFromOM, readOpsConfig}
+import me.adapa.utilities.{BloomFilterUtils, DataFlowSparkSession, JsonUtil, OCIUtil, SparkObservability}
+import me.adapa.utilities.JsonUtil.{readInputDataSetsFromOM, readOpsConfig}
 import me.adapa.utilities.ValidationUtil.{readFileContentSpark, readJsonAsObject}
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types._
@@ -42,14 +42,13 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
    */
   def processExtractDataset(
                              datasetName: String,
-                             primaryKeycolumn: String,
+                             primaryKeycolumn: List[String],
                              extractPathFileLocation: String,
                              noOfExtractedRows : Int,
                              sparkSession: SparkSession,
                              outputBucketPath: String,
                              schema: List[Columns],
                              errorRecordLocation: String,
-                             bloomFilterColumns: Seq[String]= Seq.empty,
                              partitionColumns: Seq[String] = Seq.empty,
                              inputFormat: String = "csv",
                              outputFormat: String = "parquet",
@@ -62,13 +61,13 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
     require(outputBucketPath.trim.nonEmpty, "outputPath must be supplied")
     require(errorRecordLocation.trim.nonEmpty, "errorRecordLocation must be supplied")
     require(schema.nonEmpty, "schema must contain at least one column")
-
+   val region  = DataFlowSparkSession.getCurrentOciRegion(sparkSession)
     val expectedColumns = schema.map(_.colName)
-    val invalidBloomColumns = bloomFilterColumns.diff(expectedColumns)
-    require(
-      invalidBloomColumns.isEmpty,
-      s"Bloom filter columns are not present in schema for $datasetName: ${invalidBloomColumns.mkString(",")}"
-    )
+//    val invalidBloomColumns = bloomFilterColumns.diff(expectedColumns)
+//    require(
+//      invalidBloomColumns.isEmpty,
+//      s"Bloom filter columns are not present in schema for $datasetName: ${invalidBloomColumns.mkString(",")}"
+//    )
     val invalidPartitionColumns = partitionColumns.diff(expectedColumns)
     require(
       invalidPartitionColumns.isEmpty,
@@ -87,11 +86,13 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
     val validatedDataFrame = validateAndCastDataFrame(normalizedDataFrame, schema)
     val noparts:Int = (noOfExtractedRows/50000)
     val validRecords = validatedDataFrame
+      .withColumn("SRC_REC_ID",concat_ws("_",primaryKeycolumn.map(col): _*))
       .filter(size(col(ValidationErrorsColumn)) === 0)
-      .select(schema.map(c => col(c.colName)): _*)
+      .select((schema.map(c => col(c.colName)) ++
+        (if (expectedColumns.contains("SRC_REC_ID")) Nil else List(col("SRC_REC_ID")))): _*)
       .repartition(Math.max(noparts,1))
 
-
+    val bloomFilterColumns = List[String]("SRC_REC_ID")
     val errorRecords = validatedDataFrame
       .filter(size(col(ValidationErrorsColumn)) > 0)
       .withColumn(ValidationErrorsColumn, concat_ws(",", col(ValidationErrorsColumn)))
@@ -109,7 +110,8 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
 //        .format(outputFormat),
 //      bloomFilterColumns
 //    )
-    val writer= validRecords.write
+    val observability = new SparkObservability
+    val writer= observability.observeLoaded(validRecords).write
       .mode(saveMode)
       .format(outputFormat)
 
@@ -122,7 +124,7 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
     }
     val currentStatePath = outputBucketPath + "Basedata/"+ datasetName + "/metadata/current.json"
     val currentState = try {
-      Some(JsonUtil.readCurrentDataSetState(currentStatePath))
+      Some(JsonUtil.readCurrentDataSetState(currentStatePath, region))
     } catch {
       case e: BmcException if e.getStatusCode == 404 => None
     }
@@ -132,19 +134,29 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
         // First load: there are no prior rows or bloom filters to merge.
         BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(validRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath).toMap
       case Some(state) =>
-        val candidateFileList = BloomFilterUtils.selectCandidateParquetFiles(validRecords,primaryKeyColumn = primaryKeycolumn,state.bloomFilters,BloomFilterUtils.loadBloomFromStorage)
-        val existingRowsDF = sparkSession.read.format("parquet").load(candidateFileList: _*)
-        val untouchedRows = existingRowsDF.join(validatedDataFrame,primaryKeycolumn, "leftanti")
-        val processedRecords = validRecords.union(untouchedRows)
-        val loadBloomFilters = BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(processedRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath)
-        val affectedBlooms = BloomFilterUtils.affectedKeysWithUnaffectedValues(state.bloomFilters,candidateFileList)
-        val unAffectedBlooms = state.bloomFilters.filterKeys(bloomKey => !affectedBlooms.contains(bloomKey))
-        val newBloomFilters = affectedBlooms.values.map(files => {
-          BloomFilterUtils.constructandWriteBloomfiltersforParquetData(files,primaryKeycolumn,metaDataSetOutputPath)
-        }).flatten.toMap
-        newBloomFilters ++ unAffectedBlooms ++ loadBloomFilters
+        val candidateFileList = BloomFilterUtils.selectCandidateParquetFiles(validRecords,primaryKeyColumn = "SRC_REC_ID",state.bloomFilters,BloomFilterUtils.loadBloomFromStorage(region))
+        if (candidateFileList.isEmpty) {
+          state.bloomFilters ++ BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(validRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath).toMap
+        } else {
+          val existingRowsDF = sparkSession.read.format("parquet").load(candidateFileList: _*)
+          observability.observeUpdates(validRecords, existingRowsDF, primaryKeycolumn)
+          val untouchedRows = existingRowsDF.join(validatedDataFrame,primaryKeycolumn, "leftanti")
+          val processedRecords = validRecords.union(untouchedRows)
+          val loadBloomFilters = BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(processedRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath)
+          val affectedBlooms = BloomFilterUtils.affectedKeysWithUnaffectedValues(state.bloomFilters,candidateFileList)
+          val unAffectedBlooms = state.bloomFilters.filterKeys(bloomKey => !affectedBlooms.contains(bloomKey))
+          val newBloomFilters = affectedBlooms.values.map(files => {
+            BloomFilterUtils.constructandWriteBloomfiltersforParquetData(files,bloomFilterColumns.head,metaDataSetOutputPath,sparkSession)
+          }).flatten.toMap
+          newBloomFilters ++ unAffectedBlooms ++ loadBloomFilters
+        }
     }
-    JsonUtil.writeMetaDatajson(jobId,reworkedBlooms.values.flatten.toList, reworkedBlooms,metaDataSetOutputPath)
+    val rowCounts = observability.metrics
+    val writtenDataFiles = OCIUtil.listSparkDataFiles(dataSetOutputPath, region)
+    require(rowCounts.loaded == 0L || writtenDataFiles.nonEmpty,
+      s"No output data files found for $datasetName at $dataSetOutputPath")
+    val dataFiles = (reworkedBlooms.values.flatten.toList ++ writtenDataFiles).distinct.sorted
+    JsonUtil.writeMetaDatajson(jobId,dataFiles, reworkedBlooms,metaDataSetOutputPath, region, rowCounts)
   }
 
 
@@ -362,7 +374,7 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
         val inputDatasetInfo = inputDataSetFromExtract.getOrElse(dataset._1, ("", 0))
         val extractFileLcoation = fawExtractsBucket + inputDatasetInfo._1
         val errorOutputPath = s"${fawDWHBucket.stripSuffix("/")}/Basedata/${dataset._1}/errors/$fawInternalJobId/"
-        processExtractDataset(datasetName = dataset._1, primaryKeycolumn = pkColumns.head, extractPathFileLocation= extractFileLcoation, noOfExtractedRows = inputDatasetInfo._2, sparkSession = _spark,
+        processExtractDataset(datasetName = dataset._1, primaryKeycolumn = pkColumns, extractPathFileLocation= extractFileLcoation, noOfExtractedRows = inputDatasetInfo._2, sparkSession = _spark,
           outputBucketPath = fawDWHBucket, schema = dataset._2.schema, errorRecordLocation = errorOutputPath, jobId = fawInternalJobId)
       }
     })

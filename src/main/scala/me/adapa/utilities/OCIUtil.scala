@@ -15,28 +15,22 @@ import scala.jdk.CollectionConverters.asScalaBufferConverter
 
 object OCIUtil {
 
-  val _sparkSession = DataFlowSparkSession.getSparkSession("DataFlowApplication")
-  val _region = DataFlowSparkSession.getCurrentOciRegion(_sparkSession)
   case class ociPathComponent(bucket: String, namespace: String, prefix: String)
 
-  def fetchOCIObject(ociPath: ociPathComponent ) : String = {
-
-    println(s" Feteching :  ${_region}, ${ociPath.bucket} , ${ociPath.namespace} , ${ociPath.prefix} " )
+  def fetchOCIObject(ociPath: ociPathComponent, region: String) : String = {
+    println(s" Feteching :  ${region}, ${ociPath.bucket} , ${ociPath.namespace} , ${ociPath.prefix} " )
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
-    val client = ObjectStorageClient.builder().region(Region.valueOf(_region)).build(provider)
+    val client = ObjectStorageClient.builder().region(Region.valueOf(region)).build(provider)
     val objectStrageResponse = client.getObject(GetObjectRequest.builder().namespaceName(ociPath.namespace).bucketName(ociPath.bucket).objectName(ociPath.prefix).build())
     new String(objectStrageResponse.getInputStream.readAllBytes(),StandardCharsets.UTF_8)
   }
 
 
-  def fetchOCIObject(ociBucket:String, ociNamespace: String, objectPrefix: String, ossRegion : String = null) : String = {
-    var OSSRegion = _region
-    if (ossRegion!=null){
-      OSSRegion = ossRegion
-    }
-    println(s" Feteching :  $OSSRegion, $ociBucket , $ociNamespace, $objectPrefix" )
+  def fetchOCIObject(ociBucket:String, ociNamespace: String, objectPrefix: String, ossRegion : String ) : String = {
+
+    println(s" Feteching :  $ossRegion, $ociBucket , $ociNamespace, $objectPrefix" )
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
-    val client = ObjectStorageClient.builder().region(Region.valueOf(OSSRegion)).build(provider)
+    val client = ObjectStorageClient.builder().region(Region.valueOf(ossRegion)).build(provider)
     val objectStrageResponse = client.getObject(GetObjectRequest.builder().namespaceName(ociNamespace).bucketName(ociBucket).objectName(objectPrefix).build())
     new String(objectStrageResponse.getInputStream.readAllBytes(),StandardCharsets.UTF_8)
   }
@@ -49,13 +43,10 @@ object OCIUtil {
     }
   }
 
-  def putObject(bucketName: String, namespace: String, objectName: String, content: Array[Byte], ossRegion : String = null): PutObjectResponse = {
-    var OSSRegion = _region
-    if (ossRegion!=null){
-      OSSRegion = ossRegion
-    }
+  def putObject(bucketName: String, namespace: String, objectName: String, content: Array[Byte], ossRegion : String ): PutObjectResponse = {
+
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
-    val client = ObjectStorageClient.builder().region(Region.valueOf(OSSRegion)).build(provider)
+    val client = ObjectStorageClient.builder().region(Region.valueOf(ossRegion)).build(provider)
     try {
 
       val request = PutObjectRequest.builder()
@@ -90,14 +81,11 @@ object OCIUtil {
                       namespace: String,
                       bucketName: String,
                       prefix: String,
-                      ossRegion : String = null
+                      ossRegion : String
                     ): List[ObjectSummary] = {
-    var OSSRegion = _region
-    if (ossRegion!=null){
-      OSSRegion = ossRegion
-    }
+
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
-    val client = ObjectStorageClient.builder().region(Region.valueOf(OSSRegion)).build(provider)
+    val client = ObjectStorageClient.builder().region(Region.valueOf(ossRegion)).build(provider)
     val objects = ListBuffer.empty[ObjectSummary]
     var nextStart: Option[String] = None
 
@@ -121,6 +109,16 @@ object OCIUtil {
     } while (nextStart.isDefined)
 
     objects.toList
+  }
+
+  /** Return the files produced by a Spark write, including files in partition directories. */
+  def listSparkDataFiles(path: String, region: String): List[String] = {
+    val location = parseOciPath(path).fold(error => throw new IllegalArgumentException(error), identity)
+    listAllObjects(location.namespace, location.bucket, location.prefix, region)
+      .iterator.map(_.getName)
+      .filter(name => name.substring(name.lastIndexOf('/') + 1).startsWith("part-"))
+      .map(name => s"oci://${location.bucket}@${location.namespace}/$name")
+      .toList.sorted
   }
 
 

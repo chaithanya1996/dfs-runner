@@ -1,0 +1,51 @@
+plugins {
+    id 'scala'
+    id 'com.gradleup.shadow' version '9.4.3'
+    id 'application'
+}
+
+group = 'me.adapa'
+version = '0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'me.adapa.PipeLineEntryPoint'
+}
+
+dependencies {
+    compileOnly 'org.apache.spark:spark-core_2.12:3.5.7'
+    compileOnly("org.apache.spark:spark-sql_2.12:3.5.7")
+    implementation "com.oracle.oci.sdk:oci-java-sdk-shaded-full:3.71.0"
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation ("com.oracle.oci.sdk:oci-hdfs-connector:3.4.1.0.0.3")
+    implementation 'org.apache.parquet:parquet-avro:1.13.1'
+    implementation 'org.apache.parquet:parquet-hadoop:1.13.1'
+    implementation 'com.google.guava:guava:33.4.8-jre'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+shadowJar {
+    zip64=true
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    // Scala 2.12 does not accept Gradle's jvm-1.17 target; Java 8 bytecode
+    // runs on the Java 17 Spark runtime.
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(ScalaCompile).configureEach {
+    // Gradle derives -target:jvm-1.17 from the JDK 17 toolchain, which Scala 2.12 rejects.
+    scalaCompileOptions.additionalParameters = ['-target:jvm-1.8']
+}
