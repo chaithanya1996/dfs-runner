@@ -2,9 +2,9 @@ package me.adapa.utilities
 
 import com.oracle.bmc.Region
 import com.oracle.bmc.objectstorage.ObjectStorageClient
-import com.oracle.bmc.objectstorage.model.ObjectSummary
-import com.oracle.bmc.objectstorage.requests.{GetObjectRequest, ListObjectsRequest, PutObjectRequest}
-import com.oracle.bmc.objectstorage.responses.PutObjectResponse
+import com.oracle.bmc.objectstorage.model.{CopyObjectDetails, ObjectSummary}
+import com.oracle.bmc.objectstorage.requests.{CopyObjectRequest, GetObjectRequest, ListObjectsRequest, PutObjectRequest}
+import com.oracle.bmc.objectstorage.responses.{CopyObjectResponse, PutObjectResponse}
 import org.apache.spark.rdd.RDD
 import org.apache.spark.sql.{DataFrame, Row}
 
@@ -60,6 +60,49 @@ object OCIUtil {
       val objectStorageResponse = client.putObject(request)
       println(s"Uploaded $objectName successfully - response: ${objectStorageResponse.toString}")
       return objectStorageResponse
+    } finally {
+      client.close()
+    }
+  }
+
+  /**
+   * Request an OCI Object Storage copy from a source object to a destination object.
+   * The copy is submitted through the source region and may complete asynchronously;
+   * inspect the returned response/work request status if completion must be awaited.
+   *
+   * @param source source bucket, namespace, and object name
+   * @param sourceRegion OCI region containing the source object
+   * @param destination destination bucket, namespace, and object name
+   * @param destinationRegion OCI region for the destination bucket
+   * @return OCI response containing the copy work request details
+   */
+  def copyObject(
+                  source: ociPathComponent,
+                  sourceRegion: String,
+                  destination: ociPathComponent,
+                  destinationRegion: String
+                ): CopyObjectResponse = {
+    require(source.prefix.nonEmpty, "source object name must be supplied")
+    require(destination.prefix.nonEmpty, "destination object name must be supplied")
+
+    val provider = DataFlowSparkSession.getBMCObjectStorageclinet
+    val client = ObjectStorageClient.builder().region(Region.valueOf(sourceRegion)).build(provider)
+    try {
+      val details = CopyObjectDetails.builder()
+        .sourceObjectName(source.prefix)
+        .destinationRegion(destinationRegion)
+        .destinationNamespace(destination.namespace)
+        .destinationBucket(destination.bucket)
+        .destinationObjectName(destination.prefix)
+        .build()
+
+      val request = CopyObjectRequest.builder()
+        .namespaceName(source.namespace)
+        .bucketName(source.bucket)
+        .copyObjectDetails(details)
+        .build()
+
+      client.copyObject(request)
     } finally {
       client.close()
     }

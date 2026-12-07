@@ -157,6 +157,7 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
       s"No output data files found for $datasetName at $dataSetOutputPath")
     val dataFiles = (reworkedBlooms.values.flatten.toList ++ writtenDataFiles).distinct.sorted
     JsonUtil.writeMetaDatajson(jobId,dataFiles, reworkedBlooms,metaDataSetOutputPath, region, rowCounts)
+    OCIUtil.copyObject(OCIUtil.parseOciPath(metaDataSetOutputPath+"metadata.json").right.get,region,OCIUtil.parseOciPath(currentStatePath).right.get,region)
   }
 
 
