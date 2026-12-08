@@ -141,7 +141,13 @@ class Basedata(jobConfig: BaseDataLoaderConfig, sparkSession: SparkSession) exte
           val existingRowsDF = sparkSession.read.format("parquet").load(candidateFileList: _*)
           observability.observeUpdates(validRecords, existingRowsDF, primaryKeycolumn)
           val untouchedRows = existingRowsDF.join(validatedDataFrame,primaryKeycolumn, "leftanti")
-          val processedRecords = validRecords.union(untouchedRows)
+          val processedRecords = validRecords.unionByName(untouchedRows)
+          val mergedWriter = processedRecords.write.mode("overwrite").format(outputFormat)
+          if (partitionColumns.nonEmpty) {
+            mergedWriter.partitionBy(partitionColumns: _*).save(dataSetOutputPath)
+          } else {
+            mergedWriter.save(dataSetOutputPath)
+          }
           val loadBloomFilters = BloomFilterUtils.constructmetaDataForSparkDatasetAndWrite(processedRecords,bloomFilterColumns,dataSetOutputPath,metaDataSetOutputPath)
           val affectedBlooms = BloomFilterUtils.affectedKeysWithUnaffectedValues(state.bloomFilters,candidateFileList)
           val unAffectedBlooms = state.bloomFilters.filterKeys(bloomKey => !affectedBlooms.contains(bloomKey))

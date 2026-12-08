@@ -27,7 +27,7 @@ object JsonUtil {
     // Convert JSON to bytes
     val bytes: Array[Byte] = json.getBytes(StandardCharsets.UTF_8)
 //    val inputStream = new ByteArrayInputStream(bytes)
-    OCIUtil.putObject(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, metadataDWHoutputPath.right.get.prefix + "metadata.json" , bytes, ossRegion)
+    OCIUtil.putObjectBytes(metadataDWHoutputPath.right.get.bucket, metadataDWHoutputPath.right.get.namespace, metadataDWHoutputPath.right.get.prefix + "metadata.json" , bytes, ossRegion)
   }
 
   def readOpsConfig[T:Manifest](configPath: String,sparkSession:SparkSession): T = {

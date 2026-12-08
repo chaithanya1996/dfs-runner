@@ -17,6 +17,16 @@ object OCIUtil {
 
   case class ociPathComponent(bucket: String, namespace: String, prefix: String)
 
+  def fetchOCIObjectBytes(ociPath: ociPathComponent, region: String): Array[Byte] = {
+    val provider = DataFlowSparkSession.getBMCObjectStorageclinet
+    val client = ObjectStorageClient.builder().region(Region.valueOf(region)).build(provider)
+    try {
+      val response = client.getObject(GetObjectRequest.builder().namespaceName(ociPath.namespace).bucketName(ociPath.bucket).objectName(ociPath.prefix).build())
+      val input = response.getInputStream
+      try input.readAllBytes() finally input.close()
+    } finally client.close()
+  }
+
   def fetchOCIObject(ociPath: ociPathComponent, region: String) : String = {
     println(s" Feteching :  ${region}, ${ociPath.bucket} , ${ociPath.namespace} , ${ociPath.prefix} " )
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
@@ -43,7 +53,7 @@ object OCIUtil {
     }
   }
 
-  def putObject(bucketName: String, namespace: String, objectName: String, content: Array[Byte], ossRegion : String ): PutObjectResponse = {
+  def putObjectBytes(bucketName: String, namespace: String, objectName: String, content: Array[Byte], ossRegion : String ): PutObjectResponse = {
 
     val provider = DataFlowSparkSession.getBMCObjectStorageclinet
     val client = ObjectStorageClient.builder().region(Region.valueOf(ossRegion)).build(provider)
